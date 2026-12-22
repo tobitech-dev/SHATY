@@ -245,6 +245,14 @@ const requireAdmin = (req, res, next) => {
 // ============================================
 // STATIC WEBSITE FILES
 // ============================================
+app.get("/shaty-logo.png", (req, res) => {
+  res.sendFile(path.join(root, "shaty-logo.png"));
+});
+
+app.use(express.static(root, {
+  index: false,
+  maxAge: "1h"
+}));
 
 app.use(
   "/src",
