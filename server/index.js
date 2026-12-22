@@ -22,6 +22,7 @@ const dataDir = path.join(__dirname, "data");
 const uploadDir = path.join(root, "public", "uploads");
 
 const app = express();
+app.set("trust proxy", 1);
 const port = Number(process.env.PORT || 3000);
 
 const sessionSecret =
