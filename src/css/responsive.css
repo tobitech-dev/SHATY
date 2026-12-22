@@ -1,0 +1,64 @@
+@media(max-width:1050px){.main-nav{gap:18px}.hero{padding-left:7vw}.feature-copy{padding:70px 8%}.cap-card{padding:22px 16px}.developer-code{min-width:290px}.section-pad{padding-top:85px;padding-bottom:85px}}@media(max-width:800px){.site-header{height:68px}.header-actions .button{display:none}.mobile-menu-button{display:flex;width:40px;height:40px;border:0;background:none;flex-direction:column;justify-content:center;gap:6px}.mobile-menu-button span{height:2px;width:22px;background:var(--navy);display:block}.main-nav{position:fixed;top:68px;left:0;right:0;height:calc(100vh - 68px);background:white;display:flex;align-items:stretch;flex-direction:column;gap:0;padding:20px 7vw;transform:translateX(100%);transition:transform .3s;overflow:auto}.main-nav.open{transform:none}.nav-item{height:auto;display:block;border-bottom:1px solid var(--line);padding:16px 0}.main-nav>.nav-link{padding:16px 0;border-bottom:1px solid var(--line)}.mega-menu{position:static;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:18px 0;grid-template-columns:1fr 1fr;gap:20px}.has-menu.open .mega-menu{display:grid}.mega-menu p{display:none}.hero{height:auto;min-height:620px;padding:115px 7vw 100px}.hero h1{font-size:clamp(46px,10vw,72px)}.hero-side-note{display:none}.hero:after{right:-350px}.intro-layout,.feature-band,.innovation-section,.contact-section{grid-template-columns:1fr}.intro-layout{gap:25px}.stat-strip{grid-template-columns:1fr 1fr;gap:20px}.feature-visual{min-height:380px}.feature-copy{padding:70px 8vw}.section-heading,.cap-heading{align-items:flex-start;flex-direction:column;gap:18px}.product-card{grid-template-columns:1fr}.product-info{padding:38px}.product-art{min-height:430px}.cap-grid{grid-template-columns:1fr 1fr}.cap-card:nth-child(3){border-left:1px solid var(--line)}.cap-card:nth-child(n+3){border-top:1px solid var(--line)}.innovation-image{min-height:390px}.innovation-copy{padding:70px 8vw}.principle{grid-template-columns:35px 1fr 25px;gap:15px}.principle p{grid-column:2;grid-row:2}.principle b{grid-column:3;grid-row:1}.developers-section,.careers-inner{align-items:flex-start;flex-direction:column}.developer-code{width:100%;max-width:420px}.news-grid{grid-template-columns:1fr 1fr}.contact-section{gap:45px}.footer-main{grid-template-columns:1.5fr 1fr 1fr;gap:35px}.footer-brand{grid-column:1/-1}.footer-bottom{gap:15px;flex-wrap:wrap}.footer-bottom>span:last-child{display:none}}@media(max-width:520px){.announcement{font-size:9px;gap:7px}.announcement-close{right:7px}.brand{font-size:17px}.hero{min-height:590px}.hero-content>p{font-size:14px}.hero-actions{align-items:flex-start;flex-direction:column;gap:18px}.hero-bottom{font-size:8px}.hero-bottom span{max-width:190px}.section-pad{padding:70px 22px}.intro-layout h2,.section-heading h2,.cap-heading h2{font-size:39px}.stat-strip{margin-top:45px}.stat-strip div{gap:8px}.stat-strip strong{font-size:21px}.stat-strip span{font-size:9px}.feature-visual{min-height:320px}.ring-a{width:290px;height:190px}.ring-b{width:230px;height:330px}.product-info{padding:30px 24px}.product-art{min-height:370px}.phone{transform:scale(.85) translateX(-20px) rotate(-7deg)}.phone-back{transform:scale(.85) translate(85px,5px) rotate(12deg)}.cap-grid{grid-template-columns:1fr}.cap-card,.cap-card:first-child,.cap-card:nth-child(3){border-left:1px solid var(--line);border-right:1px solid var(--line);border-top:1px solid var(--line);min-height:230px}.cap-card:last-child{border-bottom:1px solid var(--line)}.cap-icon{margin:22px 0 12px}.innovation-image{min-height:310px}.innovation-symbol{font-size:140px}.principle{padding:20px 0}.principle h3{font-size:15px}.principle p{font-size:11px}.developers-section{padding:75px 24px}.developer-code{min-width:0;padding:25px 20px;font-size:10px}.news-grid{grid-template-columns:1fr}.news-art{height:190px}.careers-section{padding:70px 24px}.contact-form{padding:25px 19px}.form-row{grid-template-columns:1fr;gap:0}.footer-main{grid-template-columns:1fr 1fr;gap:30px}.footer-brand{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-bottom div{flex-wrap:wrap}.cookie-banner{left:10px;right:10px;bottom:10px;max-width:none;flex-wrap:wrap}.cookie-banner p{width:100%}}
+/* SHATY NEWSROOM - HORIZONTAL SCROLL */
+.news-section {
+  overflow: hidden;
+}
+
+.news-section .news-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  gap: 25px !important;
+  padding: 15px 5px 30px !important;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.news-section .news-card {
+  flex: 0 0 350px !important;
+  width: 350px !important;
+  min-width: 350px !important;
+  max-width: 350px !important;
+  scroll-snap-align: start;
+}
+
+.news-section .news-image,
+.news-section .news-art {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.news-section .news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-section .news-grid::-webkit-scrollbar {
+  height: 7px;
+}
+
+.news-section .news-grid::-webkit-scrollbar-thumb {
+  background: #1769e8;
+  border-radius: 20px;
+}
+
+@media (max-width: 520px) {
+  .news-section .news-card {
+    flex-basis: 85vw !important;
+    width: 85vw !important;
+    min-width: 85vw !important;
+    max-width: 85vw !important;
+  }
+}
+

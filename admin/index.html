@@ -1,0 +1,241 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHATY Admin</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<main class="admin-shell">
+
+  <!-- LOGIN -->
+  <section class="login-card" id="loginView">
+    <a class="admin-brand" href="/">S<span>.</span> SHATY</a>
+
+    <p class="eyebrow">CONTENT MANAGEMENT</p>
+    <h1>Welcome back.</h1>
+    <p class="muted">Sign in to manage SHATY website content and enquiries.</p>
+
+    <form id="loginForm">
+      <label>
+        Username
+        <input name="username" autocomplete="username" required>
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button type="submit" id="loginButton">
+        Sign in <span>↗</span>
+      </button>
+
+      <p class="status" id="loginStatus" role="status"></p>
+    </form>
+
+    <a class="back-link" href="/">← Back to website</a>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard hidden" id="dashboardView">
+
+    <aside class="sidebar">
+      <a class="admin-brand" href="/">S<span>.</span> SHATY</a>
+
+      <p>ADMINISTRATION</p>
+
+      <button type="button" class="side-link active" data-panel="overview">Overview</button>
+      <button type="button" class="side-link" data-panel="news">Newsroom</button>
+      <button type="button" class="side-link" data-panel="messages">Enquiries</button>
+      <button type="button" class="side-link" data-panel="settings">Settings</button>
+
+      <button type="button" id="logoutButton" class="logout">Sign out ↗</button>
+    </aside>
+
+    <div class="dash-main">
+
+      <header>
+        <div>
+          <small>SHATY / ADMIN</small>
+          <h1 id="panelTitle">Overview</h1>
+        </div>
+        <a href="/" target="_blank">View website ↗</a>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="panel" id="overviewPanel">
+
+        <div class="welcome">
+          <span>CONTROL CENTRE</span>
+          <h2>Your website, at a glance.</h2>
+          <p>Manage published updates and review messages sent through the SHATY contact form.</p>
+        </div>
+
+        <div class="metric-grid">
+          <article>
+            <small>PUBLISHED ARTICLES</small>
+            <strong id="articleCount">0</strong>
+            <span>Newsroom posts</span>
+          </article>
+
+          <article>
+            <small>CONTACT ENQUIRIES</small>
+            <strong id="messageCount">0</strong>
+            <span>Received messages</span>
+          </article>
+
+          <article>
+            <small>UNREAD ENQUIRIES</small>
+            <strong id="unreadCount">0</strong>
+            <span>Need your attention</span>
+          </article>
+        </div>
+
+        <div class="admin-note">
+          <b>Keep your site current.</b>
+          <p>Add company announcements and product stories in the Newsroom section. New contact messages appear under Enquiries.</p>
+        </div>
+
+      </section>
+
+      <!-- NEWSROOM -->
+      <section class="panel hidden" id="newsPanel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Newsroom</h2>
+            <p>Create and manage public website updates.</p>
+          </div>
+
+          <button type="button" id="newArticleButton">＋ New article</button>
+        </div>
+
+        <!-- ARTICLE EDITOR -->
+        <div id="articleEditor" class="editor hidden">
+
+          <h3 id="editorTitle">New article</h3>
+
+          <form id="articleForm" enctype="multipart/form-data">
+
+            <input type="hidden" name="id">
+
+            <label>
+              Title
+              <input name="title" required maxlength="120">
+            </label>
+
+            <label>
+              Category
+              <input name="category" required maxlength="40" placeholder="Company update">
+            </label>
+
+            <label>
+              Short description
+              <textarea name="excerpt" required maxlength="240" rows="3"></textarea>
+            </label>
+
+            <label>
+              Link (optional)
+              <input name="url" placeholder="#contact">
+            </label>
+
+            <!-- IMAGE UPLOAD -->
+            <label>
+              Article image
+              <input
+                type="file"
+                name="image"
+                id="articleImage"
+                accept="image/jpeg,image/png,image/webp"
+              >
+            </label>
+
+            <small>Accepted formats: JPG, PNG and WebP. Maximum size: 5 MB.</small>
+
+            <!-- IMAGE PREVIEW -->
+            <div id="imagePreviewBox" class="image-preview-box hidden">
+              <img
+                id="imagePreview"
+                src=""
+                alt="Article image preview"
+              >
+            </div>
+
+            <p class="status" id="articleStatus" role="status"></p>
+
+            <div class="editor-actions">
+              <button type="submit">Publish article</button>
+
+              <button
+                type="button"
+                class="secondary"
+                id="cancelEditor">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- ARTICLES TABLE -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>IMAGE</th>
+                <th>ARTICLE</th>
+                <th>CATEGORY</th>
+                <th>DATE</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+
+            <tbody id="articlesTable"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ENQUIRIES -->
+      <section class="panel hidden" id="messagesPanel">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Contact enquiries</h2>
+            <p>Messages submitted through the public website.</p>
+          </div>
+        </div>
+
+        <div id="messagesList" class="messages-list"></div>
+
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel hidden" id="settingsPanel">
+
+        <div class="admin-note">
+          <b>Account security</b>
+          <p>Set a strong ADMIN_PASSWORD and SESSION_SECRET in your deployment environment. Do not use example credentials in production.</p>
+          <p>Admin sessions are stored server-side. This starter does not provide multi-user roles or password-reset email.</p>
+        </div>
+
+        <div class="admin-note">
+          <b>Company contact</b>
+          <p>General enquiries: shaty.support@gmail.com</p>
+        </div>
+
+      </section>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="/admin/admin.js"></script>
+
+</body>
+</html>
